@@ -16,7 +16,8 @@ main {
 }
 
 label {
-  font: 300;
+  font: 2.5rem;
+  font-weight: 500;
 }
 
 h1 {
@@ -41,6 +42,7 @@ section > div {
 
 .bill {
   display: flex;
+  align-items: center;
 }
 
 .bill label {
@@ -51,7 +53,7 @@ section > div {
   flex: 3;
 }
 
-input [type="number"] {
+input[type="number"] {
   background: #f4f4f5;
   font-family: inherit;
   font-size: 1.6rem;
@@ -69,7 +71,7 @@ input [type="number"] {
 
 .space-between > span {
   font-weight: 1000;
-  color: blue;
+  color: navy;
 }
 .total {
   font-size: 2rem;
@@ -98,6 +100,7 @@ hr {
   border-radius: 50%;
   background: #3dc0c0;
   cursor: pointer;
+  outline-color: #5bceae;
 }
 
 .range::-moz-range-thumb {
@@ -107,6 +110,7 @@ hr {
   background: #3dc0c0;
   cursor: pointer;
   border: none;
+  outline-color: #5bceae;
 }
 
 .range::-moz-focus-outer {
