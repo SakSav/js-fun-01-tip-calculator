@@ -1,5 +1,8 @@
 html {
   font-size: 10px;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
   color: #4e4d4d;
 }
 
@@ -10,6 +13,10 @@ main {
   padding: 3rem 1.6rem 6rem 1.6rem;
   border-radius: 4rem;
   box-shadow: 0 2px 2px lightgray;
+}
+
+label {
+  font: 300;
 }
 
 h1 {
@@ -46,7 +53,9 @@ section > div {
 
 input [type="number"] {
   background: #f4f4f5;
+  font-family: inherit;
   font-size: 1.6rem;
+  font-weight: 300;
   border: 1px solid lightgray;
   border-radius: 0.5rem;
   padding: 0.8rem 0 0.8rem 0.8rem;
@@ -58,7 +67,48 @@ input [type="number"] {
   justify-content: space-between;
 }
 
+.space-between > span {
+  font-weight: 1000;
+  color: blue;
+}
 .total {
   font-size: 2rem;
   font-weight: bolder;
+}
+
+hr {
+  border: none;
+  border-top: 3px solid lightcoral;
+}
+
+.range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #eee;
+  margin-top: 1.2rem;
+  border-radius: 0.3rem;
+  outline-color: #5bceae;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #3dc0c0;
+  cursor: pointer;
+}
+
+.range::-moz-range-thumb {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #3dc0c0;
+  cursor: pointer;
+  border: none;
+}
+
+.range::-moz-focus-outer {
+  border: 0;
 }
