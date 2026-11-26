@@ -13,13 +13,13 @@
 
       <section>
         <div class="bill">
-          <label for="yourBill">Bill</label>
+          <label for="yourBill">Bill : $</label>
           <input type="number" placeholder="Your Bill" id="yourBill" min="0" />
         </div>
         <div>
           <div class="space-between">
             <label for="tipInput">Select tip</label>
-            <span id="tipPercent">0%</span>
+            <span id="tipPercent"></span>
           </div>
           <input type="range" value="0" id="tipInput" class="range" />
         </div>
@@ -39,12 +39,12 @@
         <div>
           <div class="space-between">
             <label for="">Split</label>
-            <span id="splitValue">1 person</span>
+            <span id="splitValue"></span>
           </div>
           <input
             type="range"
             min="1"
-            max="99"
+            max="20"
             value="1"
             id="splitInput"
             class="range"
@@ -60,11 +60,35 @@
         </div>
       </section>
       <script>
+        function formatToTwo(num) {
+          return "$ " + num.toFixed(2);
+        }
+
+        function formatSplit(value) {
+          if (value === "1") return value + " person";
+          return value + " people";
+        }
+
         function update() {
-          let bill = document.getElementById("yourBill").value;
+          let bill = Number(document.getElementById("yourBill").value);
           let tipPercent = document.getElementById("tipInput").value;
           let split = document.getElementById("splitInput").value;
-          console.log(bill, tipPercent, split);
+
+          let tipValue = bill * (tipPercent / 100);
+          let tipEach = tipValue / split;
+          let billEach = (bill + tipValue) / split;
+
+          document.getElementById("tipPercent").textContent = tipPercent + "%";
+          document.getElementById("tipValue").textContent =
+            formatToTwo(tipValue);
+          document.getElementById("totalWithTip").textContent = formatToTwo(
+            bill + tipValue,
+          );
+          document.getElementById("splitValue").textContent =
+            formatSplit(split);
+          document.getElementById("billEach").textContent =
+            formatToTwo(billEach);
+          document.getElementById("tipEach").textContent = formatToTwo(tipEach);
         }
         let container = document.getElementById("container");
         container.addEventListener("input", update);
